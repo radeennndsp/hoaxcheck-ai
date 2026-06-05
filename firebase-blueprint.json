@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Check": {
+      "title": "Hoax Check",
+      "description": "Record of a hoax check performed by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentSnippet": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "url"] },
+        "verdict": { "type": "string", "enum": ["HOAKS", "FAKTA", "PERLU VERIFIKASI"] },
+        "confidence": { "type": "integer" },
+        "category": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "summary": { "type": "string" }
+      },
+      "required": ["type", "verdict", "confidence", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/checks/{checkId}": {
+      "schema": "Check",
+      "description": "Collection of all hoax checks"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "HoaxCheck AI",
+  "description": "Alat deteksi hoaks berbasis AI untuk memverifikasi berita, artikel, dan pesan viral WhatsApp menggunakan Gemini 2.0 dan Grounding Pencarian Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

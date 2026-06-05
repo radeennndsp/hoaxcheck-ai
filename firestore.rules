@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Rules for checks collection
+    // Since the backend handles writes and trending/history via API, 
+    // we can keep this very restricted or allow read-only for the owner.
+    match /checks/{checkId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      // Writes are only allowed via Backend Admin SDK
+      allow write: if false;
+    }
+    
+    // If we want trending to be readable by anyone directly (optional optimization)
+    // match /checks/{checkId} {
+    //   allow read: if true; // Or restricted
+    // }
+  }
+}
